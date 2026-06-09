@@ -1,0 +1,18 @@
+{
+  "name": "ai-news-feishu-push",
+  "version": "1.0.0",
+  "description": "抓取 AI 资讯精选 + AI builders 动态，整理成中文简报推送到飞书私聊。零依赖。",
+  "type": "module",
+  "bin": {
+    "ai-news-feishu-push": "push-ai-news.mjs"
+  },
+  "scripts": {
+    "start": "node --env-file=.env push-ai-news.mjs",
+    "dry": "node --env-file=.env push-ai-news.mjs --dry-run"
+  },
+  "engines": {
+    "node": ">=20.6.0"
+  },
+  "license": "MIT",
+  "dependencies": {}
+}

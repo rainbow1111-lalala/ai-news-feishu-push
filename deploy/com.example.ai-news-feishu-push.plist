@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  macOS launchd 定时模板（每天 09:00 与 21:00 各推一次）。
+  部署步骤见 README「第 5 步（A）macOS 定时」。
+  把下面三处 __占位符__ 替换成你自己的绝对路径后，复制到
+  ~/Library/LaunchAgents/ 并 launchctl load。
+-->
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.example.ai-news-feishu-push</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>__NODE_BIN__</string>            <!-- 如 /opt/homebrew/bin/node -->
+        <string>--env-file=__REPO_DIR__/.env</string>
+        <string>__REPO_DIR__/push-ai-news.mjs</string>
+    </array>
+
+    <!-- launchd 不继承登录 shell 的 PATH，这里补全，确保能找到 node / lark-cli -->
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>PATH</key>
+        <string>/opt/homebrew/bin:__HOME__/.npm-global/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+    </dict>
+
+    <key>StartCalendarInterval</key>
+    <array>
+        <dict><key>Hour</key><integer>9</integer><key>Minute</key><integer>0</integer></dict>
+        <dict><key>Hour</key><integer>21</integer><key>Minute</key><integer>0</integer></dict>
+    </array>
+
+    <key>StandardOutPath</key>
+    <string>__REPO_DIR__/launchd.out.log</string>
+    <key>StandardErrorPath</key>
+    <string>__REPO_DIR__/launchd.err.log</string>
+</dict>
+</plist>
